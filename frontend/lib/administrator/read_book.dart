@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
+import '../services/api_service.dart';
 import 'dart:convert';
 import '../theme.dart';
 
@@ -28,10 +28,11 @@ class _ReadBookScreenState extends State<ReadBookScreen> {
       _selectedBook = null; // Clear previous selection if searching again
     });
 
-    final url = Uri.parse('http://10.0.2.2:8000/books/admin/search?q=${Uri.encodeComponent(query.trim())}');
-
     try {
-      final response = await http.get(url);
+      final response = await ApiService.get(
+        '/books/admin/search?q=${Uri.encodeComponent(query.trim())}',
+      );
+          
       if (response.statusCode == 200) {
         setState(() {
           _searchResults = jsonDecode(response.body);

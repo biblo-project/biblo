@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
+import '../services/api_service.dart';
 import 'dart:convert';
 import '../theme.dart';
+
 
 class AddBookScreen extends StatefulWidget {
   const AddBookScreen({super.key});
@@ -27,20 +28,13 @@ class _AddBookScreenState extends State<AddBookScreen> {
       _isLoading = true;
     });
 
-    final url = Uri.parse('http://10.0.2.2:8000/books/admin');
-
     try {
-      final response = await http.post(
-        url,
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'title': _titleController.text.trim(),
-          'author': _authorController.text.trim(),
-          'description': _descController.text.trim(),
-          'isbn': _isbnController.text.trim(),
-        }),
-      );
-
+      final response = await ApiService.post('/books/admin', {
+        'title': _titleController.text.trim(),
+        'author': _authorController.text.trim(),
+        'description': _descController.text.trim(),
+        'isbn': _isbnController.text.trim(),
+      });
       if (!mounted) return;
 
       // 1. Turn off loading spinner here

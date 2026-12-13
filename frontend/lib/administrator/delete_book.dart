@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
+import '../services/api_service.dart';
 import 'dart:convert';
 import '../theme.dart';
 
@@ -29,10 +29,11 @@ class _DeleteBookScreenState extends State<DeleteBookScreen> {
       _selectedBook = null; // Clear previous selection if searching again
     });
 
-    final url = Uri.parse('http://10.0.2.2:8000/books/admin/search?q=${Uri.encodeComponent(query.trim())}');
-
     try {
-      final response = await http.get(url);
+      final response = await ApiService.get(
+        '/books/admin/search?q=${Uri.encodeComponent(query.trim())}',
+      );
+      
       if (response.statusCode == 200) {
         setState(() {
           _searchResults = jsonDecode(response.body);
@@ -61,10 +62,8 @@ class _DeleteBookScreenState extends State<DeleteBookScreen> {
     setState(() => _isDeleting = true);
 
     final bookId = _selectedBook!['id'];
-    final url = Uri.parse('http://10.0.2.2:8000/books/admin/$bookId');
-
-    try {
-      final response = await http.delete(url);
+        try {
+      final response = await ApiService.delete('/books/admin/$bookId');
 
       if (!mounted) return;
 

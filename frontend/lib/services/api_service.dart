@@ -35,9 +35,13 @@ class ApiService {
       case 'POST':
         response = await http.post(uri, headers: requestHeaders, body: jsonEncode(body));
         break;
-
+ 
       case 'PUT':
         response = await http.put(uri, headers: requestHeaders, body: jsonEncode(body));
+        break;
+
+      case 'DELETE':
+        response = await http.delete(uri, headers: requestHeaders);
         break;
 
       default:
@@ -62,4 +66,5 @@ class ApiService {
   static Future<http.Response> get(String endpoint) => _sendRequest('GET', endpoint);
   static Future<http.Response> post(String endpoint, Object body) => _sendRequest('POST', endpoint, body: body);
   static Future<http.Response> put(String endpoint, Object body) => _sendRequest('PUT', endpoint, body: body);
+    static Future<http.Response> delete(String endpoint) => _sendRequest('DELETE', endpoint);
 }

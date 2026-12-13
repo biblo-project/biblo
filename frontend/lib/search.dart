@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:biblo/services/api_service.dart';
-import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'theme.dart';
 import 'book.dart'; // Contains your BookData model and custom tile widget

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
+import '../services/api_service.dart';
 import 'dart:convert';
 import '../theme.dart';
 
@@ -35,10 +35,11 @@ class _UpdateBookScreenState extends State<UpdateBookScreen> {
       _selectedBook = null; // Clear previous selection if searching again
     });
 
-    final url = Uri.parse('http://10.0.2.2:8000/books/admin/search?q=${Uri.encodeComponent(query.trim())}');
-
     try {
-      final response = await http.get(url);
+      final response = await ApiService.get(
+        '/books/admin/search?q=${Uri.encodeComponent(query.trim())}',
+      );
+      
       if (response.statusCode == 200) {
         setState(() {
           _searchResults = jsonDecode(response.body);
@@ -73,19 +74,13 @@ class _UpdateBookScreenState extends State<UpdateBookScreen> {
     });
 
     final bookId = _selectedBook!['id'];
-    final url = Uri.parse('http://10.0.2.2:8000/books/admin/$bookId');
-
     try {
-      final response = await http.put(
-        url,
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'title': _titleController.text.trim(),
-          'author': _authorController.text.trim(),
-          'isbn': _isbnController.text.trim(),
-          'description': _descController.text.trim(),
-        }),
-      );
+      final response = await ApiService.put('/books/admin/$bookId', {
+        'title': _titleController.text.trim(),
+        'author': _authorController.text.trim(),
+        'isbn': _isbnController.text.trim(),
+        'description': _descController.text.trim(),
+      });
 
       if (!mounted) return;
 
